@@ -18,4 +18,15 @@ describe('Student', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should receive selected student from child component', () => {
+    const student = {
+      id: 101,
+      name: 'Arun',
+      department: 'CSE',
+    };
+    component.onStudentSelected(student);
+    expect(component.selectedStudent).toEqual(student);
+  });
+  
 });
