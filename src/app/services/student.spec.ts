@@ -1,7 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { StudentService } from './student';
-import { provideHttpClient } from '@angular/common/http';
-import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 
 describe('StudentService', () => {
   let service: StudentService;
@@ -9,7 +8,7 @@ describe('StudentService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [StudentService, provideHttpClient(), provideHttpClientTesting()],
+      providers: [StudentService, provideHttpClientTesting()],
     });
 
     service = TestBed.inject(StudentService);
@@ -124,5 +123,18 @@ describe('StudentService', () => {
 
     expect(errorResponse.status).toBe(404);
     expect(errorResponse.statusText).toBe('Not Found');
+  });
+
+  it('should delete a student using DELETE', () => {
+    const studentId = 1;
+
+    service.deleteStudent(studentId).subscribe((response) => {
+      expect(response).toBeNull();
+    });
+
+    const req = httpMock.expectOne(`https://jsonplaceholder.typicode.com/users/${studentId}`);
+    expect(req.request.method).toBe('DELETE');
+
+    req.flush(null);
   });
 });

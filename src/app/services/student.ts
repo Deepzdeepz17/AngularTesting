@@ -47,4 +47,8 @@ export class StudentService {
   addStudent(student: any): Observable<any> {
     return this.http.post<any>('https://jsonplaceholder.typicode.com/users', student);
   }
+
+  deleteStudent(id: number): Observable<any> {
+    return this.http.delete<any>(`https://jsonplaceholder.typicode.com/users/${id}`);
+  }
 }
