@@ -12,10 +12,27 @@ describe('StudentDetails', () => {
 
     fixture = TestBed.createComponent(StudentDetails);
     component = fixture.componentInstance;
+
+    component.student = {
+      id: 101,
+      name: 'Arun',
+      department: 'CSE',
+    };
+
+    fixture.detectChanges();
+
     await fixture.whenStable();
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should receive student data through Input', () => {
+    expect(component.student).toEqual({
+      id: 101,
+      name: 'Arun',
+      department: 'CSE',
+    });
   });
 });
