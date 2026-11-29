@@ -18,4 +18,9 @@ describe('Counter', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should initialize count to 0', () => {
+    expect(component.count).toBe(0);
+  });
+  
 });
