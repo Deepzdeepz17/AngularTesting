@@ -25,4 +25,22 @@ describe('StudentService', () => {
 
     expect(count).toBe(3);
   });
+
+  it('should return student name asynchronously', async () => {
+    const name = await service.getStudentAsync();
+
+    expect(name).toBe('Arun');
+  });
+
+  // promise success test case
+  it('should return student when ID exists', async () => {
+    const student = await service.getStudentByIdAsync(101);
+
+    expect(student.name).toBe('Arun');
+  });
+
+  // promise failure test case
+  it('should reject when student does not exist', async () => {
+    await expectAsync(service.getStudentByIdAsync(999)).toBeRejectedWith('Student not found');
+  });
 });

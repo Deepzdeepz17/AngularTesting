@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
   providedIn: 'root',
 })
 export class StudentService {
-  getStudents() : { id: number; name: string; department: string }[] {
+  getStudents(): { id: number; name: string; department: string }[] {
     return [
       { id: 101, name: 'Arun', department: 'CSE' },
       { id: 102, name: 'Kumar', department: 'ECE' },
@@ -12,7 +12,23 @@ export class StudentService {
     ];
   }
 
-  getStudentCount() : number {
+  getStudentCount(): number {
     return this.getStudents().length;
+  }
+
+  getStudentAsync(): Promise<string> {
+    return Promise.resolve('Arun');
+  }
+
+  getStudentByIdAsync(id: number): Promise<any> {
+    if (id === 101) {
+      return Promise.resolve({
+        id: 101,
+        name: 'Arun',
+        department: 'CSE',
+      });
+    }
+
+    return Promise.reject('Student not found');
   }
 }
