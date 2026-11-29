@@ -55,4 +55,10 @@ export class StudentService {
   updateStudent(id: number, student: any): Observable<any> {
     return this.http.put<any>(`https://jsonplaceholder.typicode.com/users/${id}`, student);
   }
+
+  patchStudent(id: number, student: any): Observable<any> {
+    return this.http.patch<any>(`https://jsonplaceholder.typicode.com/users/${id}`, student, {
+      observe: 'response',
+    });
+  }
 }

@@ -161,4 +161,43 @@ describe('StudentService', () => {
       ...updatedStudent,
     });
   });
+
+  it('should patch a student and verify the complete HTTP response', () => {
+    const studentId = 1;
+
+    const updatedData = {
+      name: 'name Updated',
+    };
+
+    service.patchStudent(studentId, updatedData).subscribe((response) => {
+      // Verify response body
+      expect(response.body?.name).toBe('name Updated');
+
+      // Verify HTTP status code
+      expect(response.status).toBe(200);
+
+      // Verify HTTP status text
+      expect(response.statusText).toBe('OK');
+    });
+
+    const req = httpMock.expectOne(`https://jsonplaceholder.typicode.com/users/${studentId}`);
+
+    // Verify HTTP method
+    expect(req.request.method).toBe('PATCH');
+
+    // Verify request body
+    expect(req.request.body).toEqual(updatedData);
+
+    // Send fake complete HTTP response
+    req.flush(
+      {
+        id: studentId,
+        ...updatedData,
+      },
+      {
+        status: 200,
+        statusText: 'OK',
+      },
+    );
+  });
 });
