@@ -22,5 +22,10 @@ describe('Counter', () => {
   it('should initialize count to 0', () => {
     expect(component.count).toBe(0);
   });
-  
+
+  it('should increment count', () => {
+    component.increment();
+    expect(component.count).toBe(1);
+  });
+
 });
