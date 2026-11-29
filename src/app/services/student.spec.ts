@@ -82,4 +82,26 @@ describe('StudentService', () => {
 
     req.flush(mockUsers);
   });
+
+  it('should add a student using POST', () => {
+    const newStudent = {
+      name: 'Sakthi',
+      email: 'sakthi@test.com',
+    };
+
+    service.addStudent(newStudent).subscribe((response) => {
+      expect(response.name).toBe('Sakthi');
+    });
+
+    const req = httpMock.expectOne('https://jsonplaceholder.typicode.com/users');
+
+    expect(req.request.method).toBe('POST');
+    expect(req.request.body).toEqual(newStudent);
+
+    req.flush({
+      id: 11,
+      name: 'Sakthi',
+      email: 'sakthi@test.com',
+    });
+  });
 });

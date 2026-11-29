@@ -44,5 +44,7 @@ export class StudentService {
     return this.http.get<any[]>('https://jsonplaceholder.typicode.com/users');
   }
 
-  
+  addStudent(student: any): Observable<any> {
+    return this.http.post<any>('https://jsonplaceholder.typicode.com/users', student);
+  }
 }
