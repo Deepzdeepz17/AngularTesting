@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
   imports: [],
@@ -8,4 +8,11 @@ import { Component, Input } from '@angular/core';
 })
 export class StudentDetails {
   @Input() student: any;
+
+  @Output() studentSelected = new EventEmitter<any>();
+
+  selectStudent() {
+    this.studentSelected.emit(this.student);
+  }
+  
 }

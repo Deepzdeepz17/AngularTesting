@@ -43,4 +43,20 @@ describe('StudentDetails', () => {
     expect(element.textContent).toContain('Arun');
     expect(element.textContent).toContain('CSE');
   });
+
+  it('should emit selected student when selectStudent is called', () => {
+    let emittedStudent: any;
+
+    component.studentSelected.subscribe((student) => {
+      emittedStudent = student;
+    });
+
+    component.selectStudent();
+
+    expect(emittedStudent).toEqual({
+      id: 101,
+      name: 'Arun',
+      department: 'CSE',
+    });
+  });
 });

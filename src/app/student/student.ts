@@ -13,4 +13,10 @@ export class Student {
     name: 'Arun',
     department: 'CSE',
   };
+
+  selectedStudent: any;
+
+  onStudentSelected(student: any) {
+    this.selectedStudent = student;
+  }
 }
