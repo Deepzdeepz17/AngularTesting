@@ -1,3 +1,4 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
 
@@ -5,6 +6,8 @@ import { Observable, of } from 'rxjs';
   providedIn: 'root',
 })
 export class StudentService {
+  constructor(private http: HttpClient) {}
+
   getStudents(): { id: number; name: string; department: string }[] {
     return [
       { id: 101, name: 'Arun', department: 'CSE' },
@@ -36,4 +39,10 @@ export class StudentService {
   getStudentsObservable(): Observable<any[]> {
     return of(this.getStudents());
   }
+
+  getStudentsFromApi(): Observable<any[]> {
+    return this.http.get<any[]>('https://jsonplaceholder.typicode.com/users');
+  }
+
+  
 }

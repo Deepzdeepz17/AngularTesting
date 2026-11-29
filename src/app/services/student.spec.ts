@@ -1,12 +1,23 @@
 import { TestBed } from '@angular/core/testing';
 import { StudentService } from './student';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
 
 describe('StudentService', () => {
   let service: StudentService;
+  let httpMock: HttpTestingController;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
+    TestBed.configureTestingModule({
+      providers: [StudentService, provideHttpClient(), provideHttpClientTesting()],
+    });
+
     service = TestBed.inject(StudentService);
+    httpMock = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => {
+    httpMock.verify();
   });
 
   it('should be created', () => {
@@ -52,5 +63,23 @@ describe('StudentService', () => {
 
       done();
     });
+  });
+
+  it('should fetch students from API', () => {
+    const mockUsers = [
+      { id: 1, name: 'Leanne Graham' },
+      { id: 2, name: 'Ervin Howell' },
+    ];
+
+    service.getStudentsFromApi().subscribe((users) => {
+      expect(users.length).toBe(2);
+      expect(users[0].name).toBe('Leanne Graham');
+    });
+
+    const req = httpMock.expectOne('https://jsonplaceholder.typicode.com/users');
+
+    expect(req.request.method).toBe('GET');
+
+    req.flush(mockUsers);
   });
 });
