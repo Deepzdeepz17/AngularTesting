@@ -59,4 +59,14 @@ describe('StudentDetails', () => {
       department: 'CSE',
     });
   });
+
+  it('should emit student when Select Student button is clicked', () => {
+    spyOn(component.studentSelected, 'emit');
+
+    const button: HTMLButtonElement = fixture.nativeElement.querySelector('button');
+
+    button.click();
+
+    expect(component.studentSelected.emit).toHaveBeenCalledWith(component.student);
+  });
 });
