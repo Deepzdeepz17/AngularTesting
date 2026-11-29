@@ -28,4 +28,9 @@ describe('Counter', () => {
     expect(component.count).toBe(1);
   });
 
+  it('should decrement count', () => {
+    component.decrement();
+    expect(component.count).toBe(-1);
+  });
+
 });
