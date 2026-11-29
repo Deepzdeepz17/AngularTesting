@@ -28,5 +28,15 @@ describe('Student', () => {
     component.onStudentSelected(student);
     expect(component.selectedStudent).toEqual(student);
   });
+
+  it('should update selectedStudent when child button is clicked', () => {
+    const button: HTMLButtonElement = fixture.nativeElement.querySelector('button');
+
+    button.click();
+
+    fixture.detectChanges();
+
+    expect(component.selectedStudent).toEqual(component.data);
+  });
   
 });
