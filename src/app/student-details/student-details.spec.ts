@@ -35,4 +35,12 @@ describe('StudentDetails', () => {
       department: 'CSE',
     });
   });
+
+  it('should display student details in the template', () => {
+    const element: HTMLElement = fixture.nativeElement;
+
+    expect(element.textContent).toContain('101');
+    expect(element.textContent).toContain('Arun');
+    expect(element.textContent).toContain('CSE');
+  });
 });
