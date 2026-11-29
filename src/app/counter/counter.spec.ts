@@ -33,4 +33,10 @@ describe('Counter', () => {
     expect(component.count).toBe(-1);
   });
 
+  it('should reset count to 0', () => {
+    component.increment();
+    component.reset();
+    expect(component.count).toBe(0);
+  });
+
 });
