@@ -43,4 +43,14 @@ describe('StudentService', () => {
   it('should reject when student does not exist', async () => {
     await expectAsync(service.getStudentByIdAsync(999)).toBeRejectedWith('Student not found');
   });
+
+  // observable test case
+  it('should return students using Observable', (done) => {
+    service.getStudentsObservable().subscribe((students) => {
+      expect(students.length).toBe(3);
+      expect(students[0].name).toBe('Arun');
+
+      done();
+    });
+  });
 });

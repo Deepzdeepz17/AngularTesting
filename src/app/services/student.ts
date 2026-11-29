@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { Observable, of } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -30,5 +31,9 @@ export class StudentService {
     }
 
     return Promise.reject('Student not found');
+  }
+
+  getStudentsObservable(): Observable<any[]> {
+    return of(this.getStudents());
   }
 }
