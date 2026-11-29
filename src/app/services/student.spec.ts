@@ -137,4 +137,28 @@ describe('StudentService', () => {
 
     req.flush(null);
   });
+
+  it('should update a student using PUT', () => {
+    const studentId = 1;
+
+    const updatedStudent = {
+      name: 'name Updated',
+      email: 'name.updated@test.com',
+    };
+
+    service.updateStudent(studentId, updatedStudent).subscribe((response) => {
+      expect(response.name).toBe('name Updated');
+      expect(response.email).toBe('name.updated@test.com');
+    });
+
+    const req = httpMock.expectOne(`https://jsonplaceholder.typicode.com/users/${studentId}`);
+
+    expect(req.request.method).toBe('PUT');
+    expect(req.request.body).toEqual(updatedStudent);
+
+    req.flush({
+      id: studentId,
+      ...updatedStudent,
+    });
+  });
 });
