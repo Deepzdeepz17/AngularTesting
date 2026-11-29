@@ -3,6 +3,7 @@ import { Student } from './student';
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { StudentDetails } from '../student-details/student-details';
 import { By } from '@angular/platform-browser';
+import { StudentService } from '../services/student';
 
 @Component({
   selector: 'app-student-details',
@@ -15,12 +16,24 @@ class MockStudentDetails {
 }
 
 describe('Student', () => {
+  let studentServiceSpy: jasmine.SpyObj<StudentService>;
+
+  const mockStudents = [
+    { id: 201, name: 'Mock Arun', department: 'CSE' },
+    { id: 202, name: 'Mock Kumar', department: 'ECE' },
+  ];
+
   let component: Student;
   let fixture: ComponentFixture<Student>;
 
   beforeEach(async () => {
+    studentServiceSpy = jasmine.createSpyObj<StudentService>('StudentService', ['getStudents']);
+
+    studentServiceSpy.getStudents.and.returnValue(mockStudents);
+
     await TestBed.configureTestingModule({
       imports: [Student],
+      providers: [{ provide: StudentService, useValue: studentServiceSpy }],
     })
       .overrideComponent(Student, {
         remove: {
@@ -34,6 +47,8 @@ describe('Student', () => {
 
     fixture = TestBed.createComponent(Student);
     component = fixture.componentInstance;
+
+    fixture.detectChanges();
     await fixture.whenStable();
   });
 
@@ -55,5 +70,11 @@ describe('Student', () => {
     const child = fixture.debugElement.query(By.directive(MockStudentDetails)).componentInstance;
 
     expect(child.student).toEqual(component.data);
+  });
+
+  it('should load students using mocked service', () => {
+    expect(component.students).toEqual(mockStudents);
+
+    expect(studentServiceSpy.getStudents).toHaveBeenCalled();
   });
 });
