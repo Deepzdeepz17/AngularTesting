@@ -39,4 +39,9 @@ describe('Counter', () => {
     expect(component.count).toBe(0);
   });
 
+  it('should display the initial count in the template', () => {
+    const heading = fixture.nativeElement.querySelector('h1');
+
+    expect(heading.textContent.trim()).toBe('0');
+  });
 });
