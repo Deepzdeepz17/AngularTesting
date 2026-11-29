@@ -104,4 +104,25 @@ describe('StudentService', () => {
       email: 'sakthi@test.com',
     });
   });
+
+  it('should handle HTTP error response', () => {
+    let errorResponse: any;
+
+    service.getStudentsFromApi().subscribe({
+      next: () => fail('Expected an error, not students'),
+      error: (error) => {
+        errorResponse = error;
+      },
+    });
+
+    const req = httpMock.expectOne('https://jsonplaceholder.typicode.com/users');
+
+    req.flush('Students not found', {
+      status: 404,
+      statusText: 'Not Found',
+    });
+
+    expect(errorResponse.status).toBe(404);
+    expect(errorResponse.statusText).toBe('Not Found');
+  });
 });
